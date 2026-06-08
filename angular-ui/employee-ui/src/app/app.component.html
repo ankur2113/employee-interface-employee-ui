@@ -1,0 +1,15 @@
+<nav>
+  <a routerLink="/employees">Employees</a>
+  |
+  <a routerLink="/employees/new">Add Employee</a>
+  |
+  <a routerLink="/login">Login</a>
+  |
+  <button type="button" *ngIf="isLoggedIn$ | async" (click)="logout()">
+    Logout
+  </button>
+</nav>
+
+<hr>
+
+<router-outlet></router-outlet>

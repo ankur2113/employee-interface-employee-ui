@@ -1,0 +1,95 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+  <p *ngIf="errorMessage" style="color: red;">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading">Loading...</p>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+
+    <div>
+      <label>First Name</label>
+      <input type="text" formControlName="firstName">
+
+      <small *ngIf="firstName?.touched && firstName?.hasError('required')" style="color:red;">
+        First name is required
+      </small>
+    </div>
+
+    <br>
+
+    <div>
+      <label>Last Name</label>
+      <input type="text" formControlName="lastName">
+
+      <small *ngIf="lastName?.touched && lastName?.hasError('required')" style="color:red;">
+        Last name is required
+      </small>
+    </div>
+
+    <br>
+
+    <div>
+      <label>Email</label>
+      <input type="email" formControlName="email">
+
+      <small *ngIf="email?.touched && email?.hasError('required')" style="color:red;">
+        Email is required
+      </small>
+
+      <small *ngIf="email?.touched && email?.hasError('email')" style="color:red;">
+        Enter a valid email
+      </small>
+    </div>
+
+    <br>
+
+    <div>
+      <label>Department</label>
+      <input type="text" formControlName="department">
+
+      <small *ngIf="department?.touched && department?.hasError('required')" style="color:red;">
+        Department is required
+      </small>
+    </div>
+
+    <br>
+
+    <div>
+      <label>Salary</label>
+      <input type="number" formControlName="salary">
+
+      <small *ngIf="salary?.touched && salary?.hasError('required')" style="color:red;">
+        Salary is required
+      </small>
+
+      <small *ngIf="salary?.touched && salary?.hasError('min')" style="color:red;">
+        Salary must be greater than 0
+      </small>
+    </div>
+
+    <br>
+
+    <div>
+      <label>
+        <input type="checkbox" formControlName="active">
+        Active
+      </label>
+    </div>
+
+    <br>
+
+    <button type="submit">
+      {{ isEditMode ? 'Update Employee' : 'Create Employee' }}
+    </button>
+
+    &nbsp;
+
+    <button type="button" routerLink="/employees">
+      Cancel
+    </button>
+
+  </form>
+</div>

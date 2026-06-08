@@ -1,0 +1,49 @@
+<div class="container">
+  <h2>Employee Management</h2>
+
+  <a routerLink="/employees/new">
+    Add Employee
+  </a>
+
+  <p *ngIf="loading">Loading employees...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <table *ngIf="!loading && employees.length > 0" border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Active</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees; trackBy: trackByEmployeeId">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>{{ emp.active ? 'Yes' : 'No' }}</td>
+        <td>
+          <a [routerLink]="['/employees/edit', emp.id]">Edit</a>
+          |
+          <button type="button" (click)="deleteEmployee(emp.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && employees.length === 0">
+    No employees found.
+  </p>
+</div>

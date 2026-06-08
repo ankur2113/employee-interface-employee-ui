@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>Login</h2>
+
+  <p *ngIf="errorMessage" style="color: red;">
+    {{ errorMessage }}
+  </p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+    <div>
+      <label>Username</label>
+      <input type="text" formControlName="username">
+
+      <small *ngIf="username?.touched && username?.hasError('required')" style="color:red;">
+        Username is required
+      </small>
+    </div>
+
+    <br>
+
+    <div>
+      <label>Password</label>
+      <input type="password" formControlName="password">
+
+      <small *ngIf="password?.touched && password?.hasError('required')" style="color:red;">
+        Password is required
+      </small>
+    </div>
+
+    <br>
+
+    <button type="submit">Login</button>
+
+  </form>
+</div>
